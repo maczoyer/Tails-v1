@@ -1,0 +1,241 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/* Light-mode variant — the app toggles .light on <html> (dark is the default). */
+@custom-variant light (&:where(.light, .light *));
+
+/*
+ * TAILS design system — liquid glass, Apple-style.
+ * Dark-first. Semantic EV green / AV cyan / warn amber for betting signals.
+ * Brand chrome (buttons, active nav, glows) follows the user accent: --primary.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-ev: var(--ev);
+  --color-av: var(--av);
+  --color-warn: var(--warn);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro", "SF Pro Display", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro", "SF Pro Display", Inter, ui-sans-serif, system-ui, sans-serif;
+  /* Every glow follows the active accent — zero stray colors. */
+  --shadow-glow-ev: 0 0 28px -6px color-mix(in oklab, var(--primary) 55%, transparent);
+  --shadow-glow-av: 0 0 28px -6px color-mix(in oklab, var(--primary) 50%, transparent);
+  --shadow-glow-primary: 0 0 22px -4px color-mix(in oklab, var(--primary) 60%, transparent);
+}
+
+:root {
+  --radius: 0.75rem;
+  /* Dark surfaces are tinted with rich shades of the active accent. */
+  --background: color-mix(in oklab, oklch(0.145 0.011 266.8) 93%, var(--primary));
+  --foreground: oklch(0.96 0.005 250);
+  --card: color-mix(in oklab, oklch(0.208 0.04 265.8) 90%, var(--primary));
+  --card-foreground: oklch(0.96 0.005 250);
+  --popover: color-mix(in oklab, oklch(0.19 0.035 265) 89%, var(--primary));
+  --popover-foreground: oklch(0.96 0.005 250);
+  --primary: oklch(0.68 0.22 293);
+  --primary-foreground: oklch(0.98 0.01 293);
+  --secondary: color-mix(in oklab, oklch(0.279 0.037 260) 88%, var(--primary));
+  --secondary-foreground: oklch(0.96 0.005 250);
+  --muted: color-mix(in oklab, oklch(0.24 0.03 264) 90%, var(--primary));
+  --muted-foreground: oklch(0.711 0.035 256.8);
+  --accent: color-mix(in oklab, oklch(0.279 0.037 260) 88%, var(--primary));
+  --accent-foreground: oklch(0.96 0.005 250);
+  --destructive: oklch(0.63 0.21 25);
+  --destructive-foreground: oklch(0.97 0.01 250);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: var(--primary);
+  /* Betting signal colors all inherit the active accent (no stray green/cyan/amber). */
+  --ev: var(--primary);
+  --av: var(--primary);
+  --warn: var(--primary);
+  --chart-1: var(--primary);
+  --chart-2: var(--primary);
+  --chart-3: var(--primary);
+  --chart-4: var(--primary);
+  --chart-5: var(--primary);
+  /* Model-expectation line: crisp white in dark mode, slate in light. */
+  --chart-model: oklch(0.98 0 0);
+  --sidebar: oklch(0.208 0.04 265.8);
+  --sidebar-foreground: oklch(0.96 0.005 250);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.279 0.037 260);
+  --sidebar-accent-foreground: oklch(0.96 0.005 250);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: var(--primary);
+  --glass-shadow: rgb(0 0 0 / 0.37);
+  --glass-highlight: rgb(255 255 255 / 0.08);
+}
+
+/* Light theme ("Parchment") — toggled from the header or Appearance. */
+.light {
+  --background: color-mix(in oklab, oklch(0.975 0.004 255) 96%, var(--primary));
+  --foreground: oklch(0.22 0.025 265);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.025 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.025 265);
+  --primary: oklch(0.55 0.22 293);
+  --primary-foreground: oklch(0.98 0.01 293);
+  --secondary: oklch(0.945 0.01 260);
+  --secondary-foreground: oklch(0.28 0.03 265);
+  --muted: oklch(0.945 0.01 260);
+  --muted-foreground: oklch(0.5 0.035 260);
+  --accent: oklch(0.93 0.015 255);
+  --accent-foreground: oklch(0.25 0.03 265);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.99 0.002 250);
+  --border: oklch(0.25 0.03 265 / 12%);
+  --input: oklch(0.25 0.03 265 / 18%);
+  --ring: var(--primary);
+  --ev: var(--primary);
+  --av: var(--primary);
+  --warn: var(--primary);
+  --chart-model: oklch(0.32 0.03 265);
+  --glass-shadow: rgb(15 23 42 / 0.12);
+  --glass-highlight: rgb(255 255 255 / 0.55);
+}
+
+/* Accent presets — recolor brand chrome only. EV/AV/warn stay semantic. */
+[data-accent] { --ring: var(--primary); }
+[data-accent="purple"] { --primary: oklch(0.68 0.22 293); --primary-foreground: oklch(0.98 0.01 293); }
+[data-accent="green"] { --primary: oklch(0.81 0.214 151.8); --primary-foreground: oklch(0.2 0.05 152); }
+[data-accent="pink"] { --primary: oklch(0.7 0.22 350); --primary-foreground: oklch(0.98 0.01 350); }
+[data-accent="red"] { --primary: oklch(0.65 0.22 25); --primary-foreground: oklch(0.98 0.01 25); }
+[data-accent="blue"] { --primary: oklch(0.68 0.17 250); --primary-foreground: oklch(0.98 0.01 250); }
+[data-accent="orange"] { --primary: oklch(0.73 0.18 55); --primary-foreground: oklch(0.2 0.04 55); }
+[data-accent="khaki"] { --primary: oklch(0.78 0.09 90); --primary-foreground: oklch(0.25 0.04 90); }
+.light[data-accent="purple"] { --primary: oklch(0.55 0.22 293); }
+.light[data-accent="green"] { --primary: oklch(0.58 0.16 152); --primary-foreground: oklch(0.99 0.01 152); }
+.light[data-accent="pink"] { --primary: oklch(0.56 0.2 350); }
+.light[data-accent="red"] { --primary: oklch(0.55 0.2 25); }
+.light[data-accent="blue"] { --primary: oklch(0.52 0.16 250); }
+.light[data-accent="orange"] { --primary: oklch(0.58 0.17 50); --primary-foreground: oklch(0.99 0.01 55); }
+.light[data-accent="khaki"] { --primary: oklch(0.55 0.07 85); --primary-foreground: oklch(0.99 0.01 90); }
+
+/* Liquid glass — heavy frost, accent-tinted edge, top inner highlight.
+   Flat by design: no drop shadows on containers. */
+@utility glass {
+  background: color-mix(in oklab, var(--card) 50%, transparent);
+  backdrop-filter: blur(32px) saturate(160%);
+  border: 1px solid color-mix(in oklab, var(--primary) 14%, var(--border));
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight);
+}
+
+/* Beige/khaki accent: in dark mode, glass surfaces pick up a soft accent tint. */
+html:not(.light)[data-accent="khaki"] .glass {
+  background: color-mix(in oklab, var(--primary) 8%, color-mix(in oklab, var(--card) 55%, transparent));
+}
+
+/* Slow breathing pulse for live "In Progress" states. */
+@utility breathe {
+  animation: breathe 2.4s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+/* AI processing border — accent gradient sweep. */
+@property --ai-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@utility ai-border {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(color-mix(in oklab, var(--card) 94%, transparent), color-mix(in oklab, var(--card) 94%, transparent)) padding-box,
+    conic-gradient(from var(--ai-angle), transparent 0turn, var(--primary) 0.12turn, var(--av) 0.26turn, transparent 0.42turn) border-box;
+  animation: ai-sweep 1.4s linear infinite;
+}
+@keyframes ai-sweep {
+  to { --ai-angle: 1turn; }
+}
+
+/* Mascot SVG is a black silhouette: invert on dark, natural on light. */
+.mascot-img {
+  filter: invert(1);
+}
+.light .mascot-img {
+  filter: none;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    background-image:
+      radial-gradient(60rem 32rem at 12% -12%, color-mix(in oklab, var(--primary) 8%, transparent), transparent 60%),
+      radial-gradient(52rem 30rem at 88% -8%, color-mix(in oklab, var(--primary) 6%, transparent), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 30%, transparent);
+  }
+
+  /* Bold text inherits the active accent unless it carries an explicit text color. */
+  :where(h1, h2, h3, h4, b, strong, .font-bold, .font-extrabold):not(
+    .text-foreground, .text-primary, .text-primary-foreground, .text-muted-foreground,
+    .text-secondary-foreground, .text-accent-foreground, .text-destructive,
+    .text-destructive-foreground, .text-card-foreground, .text-popover-foreground,
+    .text-ev, .text-av, .text-warn
+  ) {
+    color: var(--primary);
+  }
+}
+
+/* Challenge celebration confetti */
+@keyframes confetti-fall {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(420px) translateX(var(--drift, 0px)) rotate(540deg); opacity: 0; }
+}

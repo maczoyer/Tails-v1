@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="100%" height="100%" viewBox="0 0 1815 1815" version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <style>
+        path { fill: #26262B; }
+        @media (prefers-color-scheme: dark) { path { fill: #FFFFFF; } }
+    </style>
+    <g transform="matrix(4.226593,0,0,4.226593,-1634.345827,245.766092)">
+        <g transform="matrix(2.269132,0,0,2.269132,-1812.453812,-129.0059)">
+            <g>
+                <g transform="matrix(108.75,0,0,108.75,979.11375,165)">
+                    <path d="M0.482,-0.311L0.631,-0.311L0.713,-0.089L0.32,-0.089L0.255,-0L-0.053,-0L0.487,-0.72L0.84,-0.72L1.128,-0L0.84,-0L0.64,-0.528L0.482,-0.311Z" style="fill-rule:nonzero;"/>
+                </g>
+                <g transform="matrix(108.75,0,0,108.75,1109.7225,165)">
+                    <path d="M0.409,-0.72L0.283,-0L0.002,-0L0.128,-0.72L0.409,-0.72Z" style="fill-rule:nonzero;"/>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
